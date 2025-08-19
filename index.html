@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Logística AVE SERRA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-truck"></i> Sistema de Gestão de Logística AVE SERRA
+        </div>
+        <div class="clock" id="clock"></div>
+    </div>
+
+    <div class="container">
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon fleet-bg">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Frota Total</div>
+                        <div class="card-value" id="totalFleet">0</div>
+                        <div class="card-description">Veículos cadastrados</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon driver-bg">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Motoristas</div>
+                        <div class="card-value" id="totalDrivers">0</div>
+                        <div class="card-description">Motoristas ativos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon maintenance-bg">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Manutenções</div>
+                        <div class="card-value" id="totalMaintenance">0</div>
+                        <div class="card-description">Este mês</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon fuel-bg">
+                        <i class="fas fa-gas-pump"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Abastecimentos</div>
+                        <div class="card-value" id="totalFuel">0</div>
+                        <div class="card-description">Este mês</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Principal -->
+        <div class="menu-grid">
+            <div class="menu-item" onclick="openModal('fleet')">
+                <div class="menu-icon fleet-bg">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="menu-title">Gestão de Frota</div>
+                <div class="menu-description">Cadastrar e gerenciar veículos da frota</div>
+            </div>
+
+            <div class="menu-item" onclick="openModal('drivers')">
+                <div class="menu-icon driver-bg">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="menu-title">Motoristas</div>
+                <div class="menu-description">Cadastrar e gerenciar motoristas</div>
+            </div>
+
+            <div class="menu-item" onclick="openModal('maintenance')">
+                <div class="menu-icon maintenance-bg">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="menu-title">Manutenções</div>
+                <div class="menu-description">Registrar manutenções da frota</div>
+            </div>
+
+            <div class="menu-item" onclick="openModal('fuel')">
+                <div class="menu-icon fuel-bg">
+                    <i class="fas fa-gas-pump"></i>
+                </div>
+                <div class="menu-title">Abastecimentos</div>
+                <div class="menu-description">Registrar abastecimentos</div>
+            </div>
+
+            <div class="menu-item" onclick="openModal('entries')">
+                <div class="menu-icon entry-bg">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <div class="menu-title">Entrada/Saída</div>
+                <div class="menu-description">Controle de entrada e saída de veículos</div>
+            </div>
+
+            <div class="menu-item" onclick="openModal('export')">
+                <div class="menu-icon export-bg">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <div class="menu-title">Exportar Dados</div>
+                <div class="menu-description">Exportar relatórios para Excel</div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Modais -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Título do Modal</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody">
+                <!-- Conteúdo do modal será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
